@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Listen Together — Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Firebase compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <!-- YouTube API must load before app.js -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="brand">
+        <img src="assets/logo.png" alt="logo" class="logo" onerror="this.style.display='none'" />
+        <h1>Listen Together — Prototype</h1>
+      </div>
+      <div id="auth-area">
+        <button id="googleSignIn">Sign in with Google</button>
+        <button id="anonSignIn">Sign in Anonymously</button>
+        <button id="signOut" style="display:none">Sign out</button>
+        <span id="userDisplay" class="user-display">Not signed in</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="room-setup" class="card">
+        <label>Room ID (leave blank to create):</label>
+        <input id="roomIdInput" placeholder="e.g. abc123" />
+        <label>YouTube video (URL or ID):</label>
+        <input id="youtubeInput" placeholder="YouTube link or id (host sets)" />
+        <div class="row">
+          <button id="createRoom">Create / Join</button>
+          <button id="copyRoom" style="display:none">Copy Room Link</button>
+        </div>
+        <p id="roomStatus" class="muted"></p>
+      </section>
+
+      <section id="player-section" class="card" style="display:none">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search for a song or video..." />
+          <button id="searchBtn">Search</button>
+        </div>
+
+        <!-- YouTube Video Player -->
+        <div id="videoContainer">
+          <div id="player"></div>
+        </div>
+
+        <!-- Search Results -->
+        <div id="results" class="results"></div>
+
+        <div class="controls">
+          <button id="playBtn">Play</button>
+          <button id="pauseBtn">Pause</button>
+          <button id="seekBtn">Seek +10s</button>
+          <span id="syncInfo" class="muted"></span>
+        </div>
+      </section>
+
+      <section id="chat-section" class="card" style="display:none">
+        <div id="chatLog" class="chat-log"></div>
+        <div class="chat-input-row">
+          <input id="chatInput" placeholder="Say something..." />
+          <button id="sendChat">Send</button>
+        </div>
+      </section>
+
+      <footer class="muted small">
+        Made on Eartn 🌍 — Prototype version
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // ====== CONFIG: Paste your Firebase config here ======
+    const firebaseConfig = {
+      apiKey: "AIzaSyDTqasCfT4qqIQIgCqjxliG6Av84PctpiA",
+      authDomain: "listen-together-37548.firebaseapp.com",
+      databaseURL: "https://listen-together-37548-default-rtdb.firebaseio.com", // ✅ Add this line
+      projectId: "listen-together-37548",
+      storageBucket: "listen-together-37548.firebasestorage.app",
+      messagingSenderId: "599431669135",
+      appId: "1:599431669135:web:c31948b0a19297d16557fa",
+      measurementId: "G-8ZECK2920R"
+    };
+    // ====================================================
+  </script>
+
+  <!-- Load your main app logic after Firebase + YouTube -->
+  <script src="app.js"></script>
+</body>
+</html>
